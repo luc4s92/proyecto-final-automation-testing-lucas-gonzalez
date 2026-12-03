@@ -1,0 +1,8 @@
+{
+  "valid": {"username": "standard_user", "password": "secret_sauce"},
+  "locked": {"username": "locked_out_user", "password": "secret_sauce"},
+  "invalid": [
+    {"id": "invalid-username", "username": "invalid_demo_user", "password": "secret_sauce"},
+    {"id": "invalid-password", "username": "standard_user", "password": "invalid_demo_password"}
+  ]
+}

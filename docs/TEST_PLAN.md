@@ -47,6 +47,33 @@ Cliente reutilizable con sesión por prueba y timeout explícito. POST y DELETE 
 
 ## Estado de validación
 
-Fase 1 validada: diez pruebas locales aprobadas, dependencias compatibles con Python 3.11.4, conectividad HTTPS y smoke de Chrome correctos. Los casos funcionales y las verificaciones futuras no se consideran aprobados hasta ejecutarlos.
+| Ejecución real de Fase 2 | Resultado | Duración Pytest |
+|---|---|---|
+| UI headless, primera pasada | 10 aprobadas; cubre UI-001–UI-008 | 51,71 s |
+| UI headless, segunda pasada | 10 aprobadas | 49,68 s |
+| Diez pruebas locales existentes | 10 aprobadas | 0,34 s |
+| Suite completa disponible | 20 aprobadas | 50,71 s |
+| Checkout individual headless | 1 aprobada | 6,20 s |
+| Login individual visible | 1 aprobada | 2,99 s |
+
+Colección: 20 pruebas; markers y ayuda verificados. Login inválido tiene dos combinaciones externas y ordenamiento tiene dos sentidos. Un probe con fallo intencional confirmó `quit`, salida del servicio 0 y puerto cerrado; luego se retiró. No es un fallo de la suite ni valida screenshots.
+
+Comparación diferencial con el commit base: las selecciones unitarias/API con `--headless` conservan stdout, stderr y código de salida; una guarda impidió inicializar Chrome durante esas comprobaciones. API sigue sin casos: selección vacía con salida 5, no cobertura aprobada.
+
+Fase 1 continúa validada: Python 3.11.4, diez pruebas locales originales y `pip check` correctos. API funcional, screenshots/logging completos y CI no están implementados en esta fase.
+
+### Comandos desde PowerShell
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -m ui --headless -v --html=reports/ui.html
+.\.venv\Scripts\python.exe -m pytest tests/unit -q --html=reports/unit.html
+.\.venv\Scripts\python.exe -m pytest --headless -v --html=reports/full.html
+.\.venv\Scripts\python.exe -m pytest tests/ui/test_checkout.py --headless -v
+.\.venv\Scripts\python.exe -m pytest tests/ui/test_login.py::test_ui_001_successful_login -v
+.\.venv\Scripts\python.exe -m pytest --collect-only -q
+.\.venv\Scripts\python.exe -m pytest --markers
+```
+
+Los reportes HTML son autocontenidos por configuración. Los resultados de arriba corresponden a las ejecuciones observadas; los comandos permiten repetirlas, no garantizan disponibilidad futura del sitio público. Las salidas locales exactas se conservan en `logs/phase2-validation.json` y `logs/phase2-ui-first.txt`, fuera de Git.
 
 Registrar comandos, resultados y duración reales; diferenciar fallos externos de defectos del framework. La colección de tests no constituye ejecución ni demuestra cobertura. Las evidencias generadas permanecen locales, fuera del control de versiones.

@@ -1,0 +1,54 @@
+# Arquitectura del framework
+
+Framework académico de pruebas UI y API con Python 3.11, Pytest, Selenium, Requests y pytest-html. Se priorizan componentes pequeños, pruebas independientes y una ejecución reproducible.
+
+## Componentes
+
+| Ubicación | Responsabilidad |
+|---|---|
+| `pages/` | Page Objects: selectores, explicit waits e interacciones con SauceDemo. Las assertions pertenecen a los tests. |
+| `api/` | Cliente HTTP reutilizable con Requests y timeouts explícitos; implementación en Fase 3. |
+| `tests/ui/` | Login, catálogo, ordenamiento, carrito y checkout. |
+| `tests/api/` | GET, POST y DELETE sobre JSONPlaceholder; implementación en Fase 3. |
+| `tests/unit/` | Diez pruebas locales de configuración y lectura JSON, sin navegador ni red. |
+| `data/` | Entradas externas JSON: usuarios públicos de demostración, productos y datos ficticios de checkout. |
+| `utils/config.py` | Rutas desde la raíz, URLs configurables y timeouts. |
+| `utils/data_loader.py` | Lectura UTF-8 de JSON; informa archivo ausente o contenido inválido sin ocultar la causa. |
+| `conftest.py` | Opciones y fixtures de Pytest; navegador por prueba cuando un test lo solicita. |
+| `pytest.ini` | Descubrimiento, markers, logging nativo y reporte HTML autocontenido. |
+| `requirements.txt` | Cuatro dependencias directas y versiones transitivas fijadas. |
+
+## Decisiones técnicas
+
+- **POM simple:** `BasePage`, `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`. No se agregan capas de servicios ni un ejecutor propio.
+- **Sin estado compartido:** cada test UI obtiene una sesión nueva; el cierre se realiza con `yield` y `finally`. Ninguna fixture de navegador es `autouse`.
+- **Selenium Manager:** Selenium resuelve ChromeDriver; no se utiliza webdriver-manager. La caché se mantiene dentro de `.venv/selenium-cache`.
+- **Sin pausas fijas:** `WebDriverWait` espera estados visibles, elementos clickeables y transiciones. Se priorizan selectores `data-test`.
+- **Datos separados:** se reutiliza el lector JSON. Los precios se comparan con `Decimal` para evitar errores de coma flotante.
+- **Selección independiente:** markers `ui` y `api`; las pruebas locales no requieren Chrome. `--headless` habilita Chrome sin ventana; sin la opción se ejecuta visible.
+- **Errores visibles:** no se reintentan tests automáticamente ni se desactiva la validación TLS.
+
+## Configuración
+
+| Configuración | Valor predeterminado |
+|---|---|
+| `UI_BASE_URL` | `https://www.saucedemo.com/` |
+| `API_BASE_URL` | `https://jsonplaceholder.typicode.com/` |
+| Espera UI | 10 segundos |
+| Timeout HTTP | Conexión 5 segundos, lectura 15 segundos |
+
+Las URLs admiten variables de entorno con los mismos nombres. Ejecutar los comandos desde la raíz usando `.venv/Scripts/python.exe`.
+
+## Reportes y límites
+
+Pytest genera `reports/report.html` mediante `--self-contained-html`; cada ejecución reemplaza el reporte predeterminado. Usar `--html=reports/nombre.html` para conservar varias ejecuciones. El logging base escribe en `logs/test-run.log`.
+
+La captura automática ante fallos, las imágenes incrustadas y el logging completo de acciones se incorporarán en Fase 4. La captura deberá ocurrir antes de cerrar el driver; un fallo previo a crear el navegador no puede tener screenshot.
+
+JSONPlaceholder simula escrituras: POST y DELETE se validarán por su respuesta inmediata, sin asumir persistencia. Los sitios públicos y la descarga inicial del driver requieren conexión a Internet. CI es opcional y se posterga hasta completar lo obligatorio.
+
+## Estado inicial validado
+
+Fase 1: Python 3.11.4, diez pruebas locales aprobadas, instalación desde versiones fijadas y `pip check` correctos. Se verificó HTTPS 200 de ambos sitios y apertura/cierre headless de Chrome. Esto no equivale a cobertura funcional UI/API.
+
+Los archivos locales de operación de herramientas, `.venv`, cachés y evidencias generadas quedan excluidos de Git. No contienen entregables académicos ni se eliminan para trabajar.

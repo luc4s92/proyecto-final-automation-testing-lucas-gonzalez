@@ -1,0 +1,33 @@
+# Python environment and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Execution evidence (generated locally)
+logs/
+reports/
+screenshots/
+
+# Internal agent operation: keep locally, not in the academic deliverable
+AGENTS.md
+CLAUDE.md
+odd/
+.atl/
+.agents/
+.claude/
+.pi/
+prompts/
+docs/PHASE_*_PROMPT.md
+docs/IMPLEMENTATION_PLAN.md
+
+# Local secrets and editor/OS state
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

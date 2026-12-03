@@ -1,0 +1,12 @@
+[
+  {
+    "userId": 1,
+    "title": "Automation practice post",
+    "body": "Fictional content for the academic API test."
+  },
+  {
+    "userId": 2,
+    "title": "Second automation example",
+    "body": "Another fictional post without persistence assumptions."
+  }
+]

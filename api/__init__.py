@@ -1,1 +1,1 @@
-"""Reusable HTTP client will be implemented in Phase 3."""
+"""Reusable Requests client for independent API tests."""

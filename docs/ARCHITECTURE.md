@@ -7,14 +7,14 @@ Framework académico de pruebas UI y API con Python 3.11, Pytest, Selenium, Requ
 | Ubicación | Responsabilidad |
 |---|---|
 | `pages/` | Page Objects: selectores, explicit waits e interacciones con SauceDemo. Las assertions pertenecen a los tests. |
-| `api/` | Cliente HTTP reutilizable con Requests y timeouts explícitos; implementación en Fase 3. |
+| `api/` | `ApiClient`: GET, POST y DELETE mediante Requests; URL base y timeout `(5, 15)` reutilizados de configuración. |
 | `tests/ui/` | Login, catálogo, ordenamiento, carrito y checkout. |
-| `tests/api/` | GET, POST y DELETE sobre JSONPlaceholder; implementación en Fase 3. |
-| `tests/unit/` | Diez pruebas locales de configuración y lectura JSON, sin navegador ni red. |
+| `tests/api/` | Cinco casos JSONPlaceholder; fixture local con una sesión nueva por prueba y cierre en `finally`. |
+| `tests/unit/` | Diez pruebas originales de configuración/JSON y seis del cliente HTTP, sin navegador ni red. |
 | `data/` | Entradas externas JSON: usuarios públicos de demostración, productos y datos ficticios de checkout. |
 | `utils/config.py` | Rutas desde la raíz, URLs configurables y timeouts. |
 | `utils/data_loader.py` | Lectura UTF-8 de JSON; informa archivo ausente o contenido inválido sin ocultar la causa. |
-| `conftest.py` | Opciones y fixtures de Pytest; navegador por prueba cuando un test lo solicita. |
+| `conftest.py` | Opciones y lectura de datos compartidas; las fixtures de navegador y cliente viven en `tests/ui/` y `tests/api/`. |
 | `pytest.ini` | Descubrimiento, markers, logging nativo y reporte HTML autocontenido. |
 | `requirements.txt` | Cuatro dependencias directas y versiones transitivas fijadas. |
 
@@ -45,7 +45,7 @@ Pytest genera `reports/report.html` mediante `--self-contained-html`; cada ejecu
 
 La captura automática ante fallos, las imágenes incrustadas y el logging completo de acciones se incorporarán en Fase 4. La captura deberá ocurrir antes de cerrar el driver; un fallo previo a crear el navegador no puede tener screenshot.
 
-JSONPlaceholder simula escrituras: POST y DELETE se validarán por su respuesta inmediata, sin asumir persistencia. Los sitios públicos y la descarga inicial del driver requieren conexión a Internet. CI es opcional y se posterga hasta completar lo obligatorio.
+JSONPlaceholder simula escrituras: POST y DELETE se validan por su respuesta inmediata, sin asumir persistencia. El cliente devuelve `requests.Response`, incluso para 404, y deja propagar errores de conexión y timeout; no agrega retries ni assertions. Una única función interna concentra URL y timeout para las tres operaciones. Los sitios públicos y la descarga inicial del driver requieren conexión a Internet. CI es opcional y se posterga hasta completar lo obligatorio.
 
 ## Estado validado
 
@@ -53,6 +53,7 @@ JSONPlaceholder simula escrituras: POST y DELETE se validarán por su respuesta 
 - Fase 2: ocho casos UI implementados en diez ejecuciones parametrizadas. Dos pasadas headless aprobadas; suite disponible completa: veinte pruebas aprobadas. Checkout ejecutado individualmente y login también en modo visible.
 - El driver vive en `tests/ui/conftest.py`, no en una fixture global/autouse. Un fallo intencional local confirmó el cierre del servicio; el probe se retiró. La comparación con el commit base conservó stdout, stderr y salida de las selecciones unitarias/API con `--headless`, sin construir Chrome.
 - Se deshabilitan los avisos del gestor de contraseñas de Chrome durante los tests: los probes iniciales no avanzaban desde el carrito y el flujo se completó con esas preferencias. No se desactiva TLS ni se fuerza la navegación con JavaScript.
-- API funcional, screenshots automáticos y logging completo siguen pendientes de sus fases.
+- Fase 3: cinco casos API en seis ejecuciones (dos payloads POST). Dos pasadas API aprobadas; un POST individual también. La segunda pasada y el caso individual funcionaron bloqueando imports de Selenium, demostrando independencia del navegador. La suite completa actual tiene 32 pruebas aprobadas (16 unitarias, 10 UI y 6 API), sin modificar la UI verificada.
+- Un probe con fallo intencional confirmó el cierre de la sesión HTTP; fue retirado. Screenshots automáticos y logging completo siguen pendientes de Fase 4.
 
 Los archivos locales de operación de herramientas, `.venv`, cachés y evidencias generadas quedan excluidos de Git. No contienen entregables académicos ni se eliminan para trabajar.

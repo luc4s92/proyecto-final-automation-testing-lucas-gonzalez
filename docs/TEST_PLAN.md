@@ -19,7 +19,7 @@ Cada caso inicia un Chrome nuevo. Los casos protegidos realizan su propio login 
 
 Los inputs se leen desde `data/users.json`, `data/products.json` y `data/checkout.json`. No incluir contraseñas en IDs de parametrización o logs. Confirmar selectores y comportamientos sobre el sitio real antes de implementarlos.
 
-## API — JSONPlaceholder (Fase 3)
+## API — JSONPlaceholder
 
 | ID | Petición | Validaciones |
 |---|---|---|
@@ -47,24 +47,26 @@ Cliente reutilizable con sesión por prueba y timeout explícito. POST y DELETE 
 
 ## Estado de validación
 
-| Ejecución real de Fase 2 | Resultado | Duración Pytest |
+| Ejecución real de Fase 3 | Resultado | Duración Pytest |
 |---|---|---|
-| UI headless, primera pasada | 10 aprobadas; cubre UI-001–UI-008 | 51,71 s |
-| UI headless, segunda pasada | 10 aprobadas | 49,68 s |
-| Diez pruebas locales existentes | 10 aprobadas | 0,34 s |
-| Suite completa disponible | 20 aprobadas | 50,71 s |
-| Checkout individual headless | 1 aprobada | 6,20 s |
-| Login individual visible | 1 aprobada | 2,99 s |
+| API, primera pasada | 6 aprobadas; cubre API-001–API-005 | 2,10 s |
+| API, segunda pasada sin Selenium | 6 aprobadas | 2,17 s |
+| POST individual sin Selenium | 1 aprobada | 0,67 s |
+| Unitarias: diez originales y seis del cliente | 16 aprobadas | 0,44 s |
+| Regresión UI headless | 10 aprobadas | 48,18 s |
+| Suite completa | 32 aprobadas | 47,74 s |
 
-Colección: 20 pruebas; markers y ayuda verificados. Login inválido tiene dos combinaciones externas y ordenamiento tiene dos sentidos. Un probe con fallo intencional confirmó `quit`, salida del servicio 0 y puerto cerrado; luego se retiró. No es un fallo de la suite ni valida screenshots.
+Colección: 32 pruebas; markers y `pip check` correctos. POST utiliza dos payloads ficticios de `data/posts.json`. Login inválido mantiene dos combinaciones externas y ordenamiento dos sentidos. Las pruebas unitarias nuevas verifican URL/timeout, retorno de 404 sin excepción, propagación de timeout/conexión sin retry y cierre de sesión.
 
-Comparación diferencial con el commit base: las selecciones unitarias/API con `--headless` conservan stdout, stderr y código de salida; una guarda impidió inicializar Chrome durante esas comprobaciones. API sigue sin casos: selección vacía con salida 5, no cobertura aprobada.
+La segunda pasada API y el POST individual se ejecutaron bloqueando todo import de Selenium: no se necesita ni inicializa Chrome para ejecutar `tests/api`. Un probe con fallo intencional confirmó el cierre de la sesión HTTP; luego se retiró. No hubo errores de conectividad observados en esta fase.
 
-Fase 1 continúa validada: Python 3.11.4, diez pruebas locales originales y `pip check` correctos. API funcional, screenshots/logging completos y CI no están implementados en esta fase.
+La UI y las diez pruebas originales permanecen sin cambios. En Fase 2 se verificaron dos pasadas UI, checkout individual, login visible y cierre del driver tras fallo controlado. Screenshots automáticos y logging completo siguen pendientes de Fase 4; README definitivo, de Fase 5.
 
 ### Comandos desde PowerShell
 
 ```powershell
+.\.venv\Scripts\python.exe -m pytest -m api -v --html=reports/api.html
+.\.venv\Scripts\python.exe -m pytest tests/api -v --html=reports/api-independent.html
 .\.venv\Scripts\python.exe -m pytest -m ui --headless -v --html=reports/ui.html
 .\.venv\Scripts\python.exe -m pytest tests/unit -q --html=reports/unit.html
 .\.venv\Scripts\python.exe -m pytest --headless -v --html=reports/full.html
@@ -74,6 +76,6 @@ Fase 1 continúa validada: Python 3.11.4, diez pruebas locales originales y `pip
 .\.venv\Scripts\python.exe -m pytest --markers
 ```
 
-Los reportes HTML son autocontenidos por configuración. Los resultados de arriba corresponden a las ejecuciones observadas; los comandos permiten repetirlas, no garantizan disponibilidad futura del sitio público. Las salidas locales exactas se conservan en `logs/phase2-validation.json` y `logs/phase2-ui-first.txt`, fuera de Git.
+Los reportes HTML son autocontenidos por configuración. Los resultados de arriba corresponden a las ejecuciones observadas; los comandos permiten repetirlas, no garantizan disponibilidad futura del sitio público. Las salidas locales exactas se conservan en `logs/phase3-validation.json`, `logs/phase3-api-first.txt` y `logs/phase3-unit.txt`, fuera de Git.
 
 Registrar comandos, resultados y duración reales; diferenciar fallos externos de defectos del framework. La colección de tests no constituye ejecución ni demuestra cobertura. Las evidencias generadas permanecen locales, fuera del control de versiones.

@@ -1,4 +1,4 @@
-"""Phase 1 options and data fixtures; browser/client fixtures come later."""
+"""Shared options and data fixtures; browser setup lives under tests/ui."""
 
 from collections.abc import Callable
 from pathlib import Path
@@ -15,7 +15,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         "--headless",
         action="store_true",
         default=False,
-        help="Use headless Chrome for UI runs (browser fixture added in Phase 2).",
+        help="Run UI tests in headless Chrome; omit for a visible browser.",
     )
 
 

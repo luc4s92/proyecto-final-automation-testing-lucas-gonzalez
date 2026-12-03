@@ -47,8 +47,12 @@ La captura automática ante fallos, las imágenes incrustadas y el logging compl
 
 JSONPlaceholder simula escrituras: POST y DELETE se validarán por su respuesta inmediata, sin asumir persistencia. Los sitios públicos y la descarga inicial del driver requieren conexión a Internet. CI es opcional y se posterga hasta completar lo obligatorio.
 
-## Estado inicial validado
+## Estado validado
 
-Fase 1: Python 3.11.4, diez pruebas locales aprobadas, instalación desde versiones fijadas y `pip check` correctos. Se verificó HTTPS 200 de ambos sitios y apertura/cierre headless de Chrome. Esto no equivale a cobertura funcional UI/API.
+- Fase 1: Python 3.11.4, diez pruebas locales aprobadas, versiones fijadas y `pip check` correctos; HTTPS 200 de ambos sitios.
+- Fase 2: ocho casos UI implementados en diez ejecuciones parametrizadas. Dos pasadas headless aprobadas; suite disponible completa: veinte pruebas aprobadas. Checkout ejecutado individualmente y login también en modo visible.
+- El driver vive en `tests/ui/conftest.py`, no en una fixture global/autouse. Un fallo intencional local confirmó el cierre del servicio; el probe se retiró. La comparación con el commit base conservó stdout, stderr y salida de las selecciones unitarias/API con `--headless`, sin construir Chrome.
+- Se deshabilitan los avisos del gestor de contraseñas de Chrome durante los tests: los probes iniciales no avanzaban desde el carrito y el flujo se completó con esas preferencias. No se desactiva TLS ni se fuerza la navegación con JavaScript.
+- API funcional, screenshots automáticos y logging completo siguen pendientes de sus fases.
 
 Los archivos locales de operación de herramientas, `.venv`, cachés y evidencias generadas quedan excluidos de Git. No contienen entregables académicos ni se eliminan para trabajar.

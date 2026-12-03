@@ -1,1 +1,1 @@
-"""Selenium page objects will be implemented in Phase 2."""
+"""SauceDemo page objects: interactions and observable page state."""

@@ -1,3 +1,5 @@
+import logging
+
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -5,10 +7,13 @@ from selenium.webdriver.chrome.service import Service
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 from utils.config import PROJECT_ROOT
+from utils.screenshot import DRIVER_KEY
+
+logger = logging.getLogger(__name__)
 
 
 @pytest.fixture
-def driver(headless, monkeypatch):
+def driver(headless, monkeypatch, request):
     monkeypatch.setenv("SE_CACHE_PATH", str(PROJECT_ROOT / ".venv" / "selenium-cache"))
     options = webdriver.ChromeOptions()
     options.add_argument("--window-size=1280,900")
@@ -22,15 +27,25 @@ def driver(headless, monkeypatch):
     })
     service = Service()
     browser = None
-    try:
-        browser = webdriver.Chrome(service=service, options=options)
-        browser.set_page_load_timeout(30)
-        yield browser
-    finally:
-        if browser is not None:
-            browser.quit()
-        else:
-            service.stop()
+
+    def close_browser():
+        try:
+            if browser is not None:
+                logger.info("Closing Chrome")
+                browser.quit()
+            else:
+                service.stop()
+        finally:
+            if DRIVER_KEY in request.node.stash:
+                del request.node.stash[DRIVER_KEY]
+
+    # A finalizer keeps the driver alive for the setup report if setup fails.
+    request.addfinalizer(close_browser)
+    logger.info("Initializing Chrome (headless=%s)", headless)
+    browser = webdriver.Chrome(service=service, options=options)
+    request.node.stash[DRIVER_KEY] = browser
+    browser.set_page_load_timeout(30)
+    return browser
 
 
 @pytest.fixture

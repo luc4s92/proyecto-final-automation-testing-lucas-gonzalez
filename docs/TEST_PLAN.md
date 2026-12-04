@@ -39,8 +39,8 @@ Cliente reutilizable con sesión por prueba y timeout explícito. POST y DELETE 
 | Diez pruebas locales | Configuración, defaults/overrides, timeouts y lector JSON: UTF-8, rutas relativas, archivos ausentes y malformados sin modificar datos. |
 | Navegador | Modos visible y headless; cierre después de éxito y fallo controlado; unit/API sin inicializar Chrome. |
 | Reporte HTML | IDs, estados, duración y errores; archivo local sin CSS/JS externos. |
-| Screenshots (Fase 4) | Fallo UI controlado, nombre test/fecha/hora, captura antes de `quit`, imagen incrustada visible sin archivos externos. Retirar el probe y repetir suite sana. |
-| Logging (Fase 4) | Inicio/fin, acciones UI, HTTP, errores y screenshots; sin credenciales. |
+| Screenshots | Fallos UI de setup/call: PNG con test/fecha/hora, captura antes de `quit` e imagen incrustada. Verificar errores de captura/escritura y fallo sin driver; retirar probes y conservar evidencia local. |
+| Logging | Inicio/fin y resultado, acciones UI, HTTP, errores y screenshots; sin credenciales, payloads, texto de excepciones ni query/fragmentos. Un único inicio/fin por test en el archivo de log. |
 | Control de versiones | `main`, ramas reales, commits descriptivos e integración autorizada; ignorar entorno, cachés, evidencias e internos de herramientas. |
 | README (Fase 5) | Propósito, tecnologías, arquitectura, requisitos, instalación/activación, ejecución total/UI/API/headless, reportes, evidencias y limitaciones. |
 | Entrega | Repositorio público verificado; publicación y merge requieren autorización. CI opcional después de completar requisitos obligatorios. |

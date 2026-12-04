@@ -1,3 +1,4 @@
+import logging
 from decimal import Decimal
 
 from selenium.webdriver.common.by import By
@@ -6,6 +7,8 @@ from selenium.webdriver.support.ui import Select
 
 from pages.base_page import BasePage
 from pages.cart_page import CartPage
+
+logger = logging.getLogger(__name__)
 
 
 class InventoryPage(BasePage):
@@ -36,16 +39,19 @@ class InventoryPage(BasePage):
         ]
 
     def sort_by(self, value: str) -> None:
+        logger.info("Sorting products: %s", value)
         select = Select(self.visible(self._SORT))
         label = next(option.text for option in select.options if option.get_attribute("value") == value)
         select.select_by_value(value)
         self.wait.until(EC.text_to_be_present_in_element(self._ACTIVE_SORT, label))
 
     def add_product(self, slug: str) -> None:
+        logger.info("Adding product to cart: %s", slug)
         self.click((By.CSS_SELECTOR, f'[data-test="add-to-cart-{slug}"]'))
         self.visible((By.CSS_SELECTOR, f'[data-test="remove-{slug}"]'))
         self.visible(self._BADGE)
 
     def open_cart(self) -> CartPage:
+        logger.info("Opening cart")
         self.click(self._CART)
         return CartPage(self.driver).wait_loaded()

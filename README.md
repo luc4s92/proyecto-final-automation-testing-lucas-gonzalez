@@ -13,8 +13,8 @@ Trabajo Final Integrador de QA Automation para automatizar una interfaz web y se
 | Selenium WebDriver | 4.54.0 |
 | Requests | 2.34.2 |
 | pytest-html | 4.2.0 |
-| Git y GitHub | Control de versiones y publicación pública pendiente |
-| GitHub Actions | Workflow preparado; ejecución remota pendiente |
+| Git y GitHub | Control de versiones y repositorio público publicado |
+| GitHub Actions | Workflow configurado y ejecutado exitosamente |
 
 `requirements.txt` fija las cuatro dependencias directas y sus versiones transitivas. No se utiliza webdriver-manager.
 
@@ -86,12 +86,11 @@ Selenium Manager busca Chrome y gestiona ChromeDriver automáticamente. No es ne
 
 ## Instalación
 
-No hay una URL pública configurada todavía. Cuando el repositorio esté publicado, copiar su URL desde GitHub:
+Repositorio público: https://github.com/luc4s92/proyecto-final-automation-testing-lucas-gonzalez
 
 ```powershell
-$repositoryUrl = Read-Host "URL pública del repositorio"
-git clone $repositoryUrl proyecto-final-automation-testing-lucas-gonzalez
-Set-Location proyecto-final-automation-testing-lucas-gonzalez
+git clone https://github.com/luc4s92/proyecto-final-automation-testing-lucas-gonzalez.git
+cd proyecto-final-automation-testing-lucas-gonzalez
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -152,6 +151,19 @@ Los markers registrados son `ui` y `api`. La colección no equivale a una ejecuc
 
 Son **13 casos funcionales**, no 35: la parametrización produce 10 ejecuciones UI y 6 API. Se agregan 19 ejecuciones unitarias de infraestructura, para un total actual de **35**. Las unitarias validan configuración, JSON, cliente HTTP, nombres de capturas y privacidad del logging; no consultan los sitios públicos.
 
+## Resultados de ejecución
+
+Última ejecución completa local, en Windows con Python 3.11.4:
+
+| Tipo de prueba | Ejecuciones | Aprobadas |
+|---|---:|---:|
+| Unitarias | 19 | 19 |
+| UI | 10 | 10 |
+| API | 6 | 6 |
+| Total | 35 | 35 |
+
+Duración local de Pytest: **53,37 segundos**. Una instalación temporal limpia desde `requirements.txt` también aprobó 19 unitarias y coleccionó las 35 pruebas, sin necesitar PyYAML ni herramientas de agentes. Estos resultados locales son distintos de las duraciones de los workflows de CI.
+
 ## Page Object Model
 
 `BasePage` concentra explicit waits e interacciones compartidas. `LoginPage` maneja el formulario; `InventoryPage`, catálogo/ordenamiento/agregado; `CartPage`, contenido/eliminación/inicio de checkout; `CheckoutPage`, datos/resumen/finalización. Los selectores y acciones están en estas clases; las assertions permanecen en los tests.
@@ -178,15 +190,23 @@ Los directorios se crean cuando corresponden y sus archivos no se versionan. Cad
 - Selenium Manager puede necesitar acceso a los servidores de descarga de ChromeDriver.
 - JSONPlaceholder no ofrece persistencia real para POST/DELETE.
 - No hay captura si el driver no llegó a crearse o ya fue cerrado; no se promete screenshot de un fallo ocurrido después de `quit`.
-- Ejecución local validada en Windows con Python 3.11.4. No se afirma validación remota en Ubuntu.
+- Los resultados locales corresponden a Windows con Python 3.11.4; las ejecuciones de CI en Ubuntu se informan por separado.
 - La verificación independiente adicional de privacidad quedó **incompleta por una restricción del entorno**. No se considera aprobada ni se interpreta el bloqueo como un defecto reproducido del framework.
-- La publicación pública y la revisión final de entrega siguen pendientes. La última suite completa local de Fase 6 aprobó 35 ejecuciones en 53,37 s; ese resultado no es una ejecución de CI. Una instalación temporal limpia desde `requirements.txt` también aprobó 19 unitarias y coleccionó las 35 pruebas, sin necesitar PyYAML ni herramientas de agentes.
 
 ## Integración continua
 
-`.github/workflows/tests.yml` prepara GitHub Actions para push y pull request, con Ubuntu 24.04 y Python 3.11.4. Instala dependencias en `.venv`, comprueba Chrome, ejecuta la suite headless y conserva HTML/logs/screenshots como artefactos cuando existen, incluso si falla un test.
+`.github/workflows/tests.yml` ejecuta automáticamente GitHub Actions ante push y pull request, con Ubuntu 24.04, Python 3.11.4 y Chrome headless. Instala dependencias en `.venv`, comprueba Chrome, ejecuta la suite, genera el reporte HTML y conserva HTML/logs/screenshots como artefactos cuando existen, incluso si falla un test. Se utilizan las acciones oficiales checkout, setup-python y upload-artifact, con permisos de lectura del contenido.
 
-Se utilizan las acciones oficiales checkout, setup-python y upload-artifact, con permisos de lectura del contenido. **El workflow está configurado localmente, pero no ejecutado en GitHub**: falta publicación autorizada y una ejecución remota antes de afirmar que CI funciona.
+El 4 de diciembre de 2026 se verificaron las siguientes ejecuciones exitosas y la generación de un artefacto de ejecución:
+
+| Rama | Commit | Resultado | Duración del workflow |
+|---|---|---|---|
+| `main` | `2547e83` | Exitoso | 58 s |
+| `feature/reporting` | `2eaa542` | Exitoso | 55 s |
+
+Estas duraciones corresponden a los workflows, no al tiempo local de Pytest. No se atribuyen resultados individuales de pruebas de CI que no se hayan comprobado directamente.
+
+Consultar las ejecuciones en la pestaña [Actions](https://github.com/luc4s92/proyecto-final-automation-testing-lucas-gonzalez/actions). Abrir una ejecución y, en su resumen, descargar el artefacto disponible desde **Artifacts**; GitHub puede requerir iniciar sesión para descargarlo. Descomprimirlo para consultar los reportes y evidencias conservados.
 
 ## Mantenimiento y referencias
 

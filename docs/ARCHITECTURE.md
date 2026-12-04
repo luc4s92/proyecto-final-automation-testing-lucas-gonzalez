@@ -48,7 +48,7 @@ Pytest genera `reports/report.html` mediante `--self-contained-html`; cada ejecu
 
 Los logs HTTP incluyen método, ruta sin query/fragmento y estado; ante errores se registra la clase de excepción, no su texto. No se registran usuarios, contraseñas, headers, payloads ni respuestas completas. Los IDs de parametrización deben seguir siendo descriptivos y no contener secretos.
 
-JSONPlaceholder simula escrituras: POST y DELETE se validan por su respuesta inmediata, sin asumir persistencia. El cliente devuelve `requests.Response`, incluso para 404, y deja propagar errores de conexión y timeout; no agrega retries ni assertions. Una única función interna concentra URL y timeout para las tres operaciones. Los sitios públicos y la descarga inicial del driver requieren conexión a Internet. El workflow opcional de GitHub Actions se prepara localmente; su ejecución en GitHub sigue pendiente de publicación autorizada y no se considera validada.
+JSONPlaceholder simula escrituras: POST y DELETE se validan por su respuesta inmediata, sin asumir persistencia. El cliente devuelve `requests.Response`, incluso para 404, y deja propagar errores de conexión y timeout; no agrega retries ni assertions. Una única función interna concentra URL y timeout para las tres operaciones. Los sitios públicos y la descarga inicial del driver requieren conexión a Internet. El workflow opcional de GitHub Actions ejecuta la suite headless en Ubuntu 24.04 con Python 3.11.4 y conserva evidencias como artefactos. El repositorio está publicado y CI se ejecutó exitosamente; las ejecuciones y sus duraciones se detallan en el [README](../README.md#integración-continua), sin confundirlas con el tiempo local de Pytest.
 
 ## Estado validado
 

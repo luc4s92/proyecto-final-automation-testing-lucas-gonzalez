@@ -43,7 +43,7 @@ Cliente reutilizable con sesión por prueba y timeout explícito. POST y DELETE 
 | Logging | Inicio/fin y resultado, acciones UI, HTTP, errores y screenshots; sin credenciales, payloads, texto de excepciones ni query/fragmentos. Un único inicio/fin por test en el archivo de log. |
 | Control de versiones | `main`, ramas reales, commits descriptivos e integración autorizada; ignorar entorno, cachés, evidencias e internos de herramientas. |
 | README (Fase 5) | Propósito, tecnologías, arquitectura, requisitos, instalación/activación, ejecución total/UI/API/headless, reportes, evidencias y limitaciones. |
-| Entrega | Repositorio público verificado; publicación y merge requieren autorización. CI opcional después de completar requisitos obligatorios. |
+| Entrega | Repositorio público publicado, integración en `main` realizada y CI opcional ejecutado exitosamente con artefacto disponible. |
 
 ## Estado de validación
 
@@ -90,9 +90,9 @@ Registrar comandos, resultados y duración reales; diferenciar fallos externos d
 |---|---|---|
 | Python | Python 3.11.4; ejecución principal e instalación limpia | Cumplido localmente |
 | Pytest | `pytest.ini`, pytest 9.2.0; colección de 35 pruebas | Cumplido |
-| Selenium WebDriver | Selenium 4.54.0; 10 UI headless aprobadas | Cumplido en Windows; CI Linux pendiente |
+| Selenium WebDriver | Selenium 4.54.0; 10 UI headless aprobadas localmente; workflow exitoso en Ubuntu | Cumplido; resultados individuales locales separados de CI |
 | Requests | Requests 2.34.2; 6 API aprobadas | Cumplido; requiere Internet |
-| Git y GitHub | Cinco commits reales y ramas locales; ningún remoto configurado | Git verificado; GitHub pendiente |
+| Git y GitHub | Historial y ramas reales; [repositorio público](https://github.com/luc4s92/proyecto-final-automation-testing-lucas-gonzalez) | Cumplido |
 | Organización clara de directorios | `pages/`, `api/`, `tests/{ui,api,unit}/`, `utils/`, `data/`, `docs/` | Cumplido; internos y evidencias ignorados |
 | Page Object Model | Cinco Page Objects en `pages/`, explicit waits y selectores `data-test` | Cumplido; sin assertions ni sleeps en POM |
 | Mínimo cinco casos UI | Ocho casos funcionales, 10 ejecuciones aprobadas | Cumplido |
@@ -110,19 +110,19 @@ Registrar comandos, resultados y duración reales; diferenciar fallos externos d
 | Screenshots incluidos en reportes | Dos PNG incrustados byte a byte y visualizados offline en Fase 4 | Cumplido; sin captura cuando no existe driver activo |
 | Logging | Inicio/fin único por test, acciones UI y metadatos HTTP; check ficticio de privacidad | Cumplido localmente; no es un dictamen independiente completo |
 | Independencia de pruebas | Fixtures por prueba; `driver.quit()` y `session.close()`; API sin Selenium | Cumplido; timeout HTTP `(5, 15)` y navegación acotada |
-| Historial de commits | Inicialización, UI y API, más dos merges reales | Existente; reporting/documentación/CI sin commit autorizado |
-| Ramas y merges | `main`, `feature/ui-tests`, `feature/api-tests`, `feature/reporting`; merges no-ff previos | Existente; integración de reporting pendiente |
-| README | Instalación, ejecución, estructura, reportes, limitaciones y asistencia declarada | Cumplido localmente; sin URL inexistente ni éxito remoto inventado |
-| Repositorio público en GitHub | No hay remoto ni URL pública verificada | Pendiente obligatorio: impide declarar la entrega completada |
+| Historial de commits | Inicialización, UI, API, reporting, documentación y CI; merges reales | Cumplido; historial preservado |
+| Ramas y merges | `main`, `feature/ui-tests`, `feature/api-tests`, `feature/reporting`; merges no-ff | Cumplido; reporting integrado mediante `2547e83` |
+| README | Instalación, ejecución, estructura, resultados locales/CI, reportes, limitaciones y asistencia declarada | Cumplido; incluye enlaces reales |
+| Repositorio público en GitHub | [Repositorio publicado](https://github.com/luc4s92/proyecto-final-automation-testing-lucas-gonzalez) | Cumplido |
 
 ### Opcionales
 
 | Requisito | Evidencia | Estado real y limitación |
 |---|---|---|
 | Encadenamiento de peticiones API | No se implementó dependencia entre pruebas | No implementado; no obligatorio; escrituras simuladas |
-| GitHub Actions | `.github/workflows/tests.yml`; revisión local de runner/Python/Chrome/headless/permisos | Configurado, no ejecutado remotamente; no declarar CI aprobado |
-| Artefactos de ejecución en GitHub | `upload-artifact`, `if: always()`, reports/logs/screenshots | Configurado; no hay artefactos remotos disponibles |
+| GitHub Actions | [Actions](https://github.com/luc4s92/proyecto-final-automation-testing-lucas-gonzalez/actions): `main`/`2547e83` y `feature/reporting`/`2eaa542`, 4 de diciembre de 2026 | Ejecutado exitosamente; workflows de 58 s y 55 s, respectivamente, no tiempos locales de Pytest |
+| Artefactos de ejecución en GitHub | Artefacto generado en Actions; `upload-artifact` con `if: always()` | Generación verificada; descarga desde el resumen de la ejecución |
 
 **Control adicional, separado de la consigna académica:** la verificación independiente de privacidad de Fase 4 continúa incompleta y no aprobada. Pasaron 19 unitarias aisladas; un lote adicional fue denegado antes de ejecutarse y no se reintentó ni se eludió. La revisión de fuentes permitidas y las comprobaciones locales existentes con datos ficticios no sustituyen ese dictamen. No se identificó un defecto concreto de privacidad; falta esa garantía independiente, no una funcionalidad académica de la lista anterior.
 
-**Dictamen:** preparación técnica local **READY WITH LIMITATIONS**; entrega académica **NOT READY** mientras falte publicar y verificar el repositorio público. La revisión final de fuentes no identificó defectos concretos ni requirió correcciones de código. Falta autorizar los commits y su integración, publicar y comprobar acceso público; CI y artefactos remotos siguen siendo opcionales y no verificados. La declaración sobre herramientas de asistencia debe ajustarse a la consigna docente; no se proporcionó una fórmula académica específica.
+**Estado final:** proyecto integrado en `main` y publicado en GitHub; requisitos obligatorios de la matriz cumplidos. GitHub Actions se ejecutó exitosamente y generó un artefacto de ejecución. La preparación técnica conserva el dictamen **READY WITH LIMITATIONS**: la verificación independiente de privacidad y el checker estructural auxiliar permanecen incompletos y no aprobados; no se reintentaron las operaciones denegadas. Estos controles no se confunden con funcionalidades académicas ni se consideran resueltos por CI. La revisión final de fuentes no identificó defectos concretos ni requirió correcciones de código. La declaración sobre herramientas de asistencia debe ajustarse a la consigna docente; no se proporcionó una fórmula académica específica.

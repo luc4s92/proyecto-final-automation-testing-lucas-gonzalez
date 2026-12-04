@@ -1,6 +1,11 @@
+import logging
+from urllib.parse import urlsplit
+
 import requests
 
 from utils.config import API_BASE_URL, HTTP_TIMEOUT
+
+logger = logging.getLogger(__name__)
 
 
 class ApiClient:
@@ -10,7 +15,15 @@ class ApiClient:
 
     def _request(self, method: str, path: str, **kwargs) -> requests.Response:
         url = f"{self.base_url}/{path.lstrip('/')}"
-        return self.session.request(method, url, timeout=HTTP_TIMEOUT, **kwargs)
+        endpoint = urlsplit(path).path
+        logger.info("HTTP %s %s", method, endpoint)
+        try:
+            response = self.session.request(method, url, timeout=HTTP_TIMEOUT, **kwargs)
+        except requests.RequestException as error:
+            logger.error("HTTP %s %s failed (%s)", method, endpoint, type(error).__name__)
+            raise
+        logger.info("HTTP %s %s -> %s", method, endpoint, response.status_code)
+        return response
 
     def get(self, path: str) -> requests.Response:
         return self._request("GET", path)
@@ -23,3 +36,4 @@ class ApiClient:
 
     def close(self) -> None:
         self.session.close()
+        logger.info("HTTP session closed")

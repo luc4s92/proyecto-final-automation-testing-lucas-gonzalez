@@ -1,8 +1,11 @@
+import logging
 from decimal import Decimal
 
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
+
+logger = logging.getLogger(__name__)
 
 
 class CheckoutPage(BasePage):
@@ -19,11 +22,13 @@ class CheckoutPage(BasePage):
         return self
 
     def fill_information(self, first_name: str, last_name: str, postal_code: str) -> None:
+        logger.info("Completing checkout information")
         self.fill(self._FIRST_NAME, first_name)
         self.fill(self._LAST_NAME, last_name)
         self.fill(self._POSTAL_CODE, postal_code)
 
     def continue_to_overview(self) -> None:
+        logger.info("Reviewing checkout order")
         self.click(self._CONTINUE)
         self.visible(self._OVERVIEW)
 
@@ -39,6 +44,7 @@ class CheckoutPage(BasePage):
         return totals
 
     def finish(self) -> None:
+        logger.info("Finishing checkout")
         self.click(self._FINISH)
         self.visible(self._CONFIRMATION)
 

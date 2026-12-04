@@ -1,7 +1,11 @@
+import logging
+
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
 from utils.config import UI_BASE_URL
+
+logger = logging.getLogger(__name__)
 
 
 class LoginPage(BasePage):
@@ -11,11 +15,13 @@ class LoginPage(BasePage):
     _ERROR = (By.CSS_SELECTOR, '[data-test="error"]')
 
     def open(self):
+        logger.info("Opening login page")
         self.driver.get(UI_BASE_URL)
         self.visible(self._USERNAME)
         return self
 
     def login(self, username: str, password: str) -> None:
+        logger.info("Submitting login")
         self.fill(self._USERNAME, username)
         self.fill(self._PASSWORD, password)
         self.click(self._LOGIN)

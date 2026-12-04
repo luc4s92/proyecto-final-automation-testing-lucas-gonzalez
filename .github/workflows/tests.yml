@@ -1,0 +1,47 @@
+name: Tests
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11.4"
+
+      - name: Comprobar Chrome
+        run: google-chrome --version
+
+      - name: Instalar dependencias
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+
+      - name: Ejecutar suite headless
+        run: .venv/bin/python -m pytest --headless --html=reports/report.html --self-contained-html
+
+      - name: Conservar evidencias
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            reports/
+            logs/
+            screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
